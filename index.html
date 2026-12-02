@@ -366,14 +366,24 @@
     </footer>
 
     <script>
-        function filterPubs(category, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const imm = document.getElementById('sec-immunology');
-            const wild = document.getElementById('sec-wildlife');
-            imm.classList.toggle('active', category === 'all' || category === 'immunology');
-            wild.classList.toggle('active', category === 'all' || category === 'wildlife');
-        }
+    function updatePubCounts() {
+        const immCount = document.querySelectorAll('#sec-immunology .pub-item').length;
+        const wildCount = document.querySelectorAll('#sec-wildlife .pub-item').length;
+        document.getElementById('count-imm').textContent = immCount;
+        document.getElementById('count-wild').textContent = wildCount;
+        document.getElementById('count-all').textContent = immCount + wildCount;
+    }
+
+    function filterPubs(category, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const imm = document.getElementById('sec-immunology');
+        const wild = document.getElementById('sec-wildlife');
+        imm.classList.toggle('active', category === 'all' || category === 'immunology');
+        wild.classList.toggle('active', category === 'all' || category === 'wildlife');
+    }
+
+    updatePubCounts();
     </script>
 </body>
 </html>
