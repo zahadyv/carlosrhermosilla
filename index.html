@@ -100,7 +100,7 @@
         <section id="about">
             <h2>Academic Biography</h2>
             <div class="about-card">
-                <p><strong>Carlos Rodrigo Hermosilla</strong> is a veterinary parasitologist and immunologist based at the <strong>Institute of Parasitology</strong> at <a href="https://uni-giessen.de" target="_blank" style="color: #B47B00; font-weight: 600;">Justus Liebig University Giessen (JLU)</a> in Germany, where he also heads the Parasitological Diagnostics Unit.</p>
+                <p><strong>Carlos Hermosilla</strong> is a veterinary parasitologist and immunologist based at the <strong>Institute of Parasitology</strong> at <a href="https://uni-giessen.de" target="_blank" style="color: #B47B00; font-weight: 600;">Justus Liebig University Giessen (JLU)</a> in Germany, where he also heads the Parasitological Diagnostics Unit.</p>
                 <p>His scientific career bridges host-parasite interactions, innate cellular immunity, and wildlife conservation medicine. In addition to his work in Germany (including projects within the LOEWE Centre DRUID), he maintains strong international collaborations with Latin American institutions, holding Honorary and Visiting Professorships at the Universidad Austral de Chile (UACH) and the Universidad de La Frontera (UFRO).</p>
             </div>
         </section>
@@ -285,7 +285,6 @@
                         <span class="pub-meta"><em>Parasitology.</em> 2014; 141(11):1489-98. <a href="https://doi.org/10.1017/S0031182014000316" target="_blank">DOI: 10.1017/S0031182014000316</a></span>
                     </li>
                     <li class="pub-item">
-                                           <li class="pub-item">
                         <span class="pub-title"><em>Eimeria bovis</em>: an update on parasite-host cell interactions.</span>
                         <span class="pub-authors"><strong>Hermosilla C</strong>, Ruiz A, Taubert A.</span>
                         <span class="pub-meta"><em>Int J Med Microbiol.</em> 2012; 302(4-5):210-5. <a href="https://doi.org" target="_blank">DOI: 10.1016/j.ijmm.2012.07.002</a></span>
@@ -362,17 +361,17 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Prof. Dr. Carlos R. Hermosilla — Personal Webpage. Hosted on GitHub Pages.</p>
+        <p>&copy; 2026 Prof. Dr. Carlos R. Hermosilla — Personal Webpage</p>
     </footer>
 
     <script>
-    function updatePubCounts() {
+    document.addEventListener("DOMContentLoaded", function() {
         const immCount = document.querySelectorAll('#sec-immunology .pub-item').length;
         const wildCount = document.querySelectorAll('#sec-wildlife .pub-item').length;
         document.getElementById('count-imm').textContent = immCount;
         document.getElementById('count-wild').textContent = wildCount;
         document.getElementById('count-all').textContent = immCount + wildCount;
-    }
+    });
 
     function filterPubs(category, btn) {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -382,9 +381,7 @@
         imm.classList.toggle('active', category === 'all' || category === 'immunology');
         wild.classList.toggle('active', category === 'all' || category === 'wildlife');
     }
-
-    updatePubCounts();
-    </script>
+</script>
 </body>
 </html>
 
