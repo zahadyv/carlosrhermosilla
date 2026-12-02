@@ -4,58 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prof. Dr. Carlos R. Hermosilla | Parasitology & Wildlife Immunology</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
-    /* Estilos para la foto de perfil y pestañas */
-.hero-container {
-    display: flex;
-    align-items: center;
-    gap: 2.5rem;
-}
-.profile-photo {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 5px solid var(--yellow-primary);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    flex-shrink: 0;
-}
-.pub-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-}
-.tab-btn {
-    background: var(--white);
-    border: 2px solid #E2E8F0;
-    color: var(--dark-slate);
-    padding: 0.6rem 1.2rem;
-    border-radius: 8px;
-    font-weight: 700;
-    cursor: pointer;
-}
-.tab-btn.active {
-    background: var(--yellow-primary);
-    border-color: var(--yellow-primary);
-}
-.pub-category { display: none; margin-bottom: 2rem; }
-.pub-category.active { display: block; }
-.category-header {
-    background: var(--yellow-light);
-    border-left: 4px solid var(--yellow-primary);
-    padding: 0.75rem 1.2rem;
-    margin-bottom: 1rem;
-    font-weight: 700;
-}
-.pub-authors { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
-.pub-meta a { color: #B47B00; font-weight: 600; text-decoration: none; }
-@media (max-width: 768px) {
-    .hero-container { flex-direction: column; text-align: center; }
-    .hero-buttons { justify-content: center; }
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
             --yellow-primary: #F5B800;
@@ -67,363 +18,197 @@
             --bg-light: #F8FAFC;
             --white: #FFFFFF;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--text-main);
-            background-color: var(--bg-light);
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        nav {
-            background-color: var(--white);
-            border-bottom: 3px solid var(--yellow-primary);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        .nav-brand {
-            font-family: 'Merriweather', serif;
-            font-weight: 700;
-            color: var(--dark-slate);
-            font-size: 1.1rem;
-            text-decoration: none;
-        }
-
-        .nav-brand span {
-            color: var(--yellow-accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark-slate);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--yellow-accent);
-        }
-
-        /* Hero Section with Profile Photo */
-        header {
-            background: linear-gradient(135deg, var(--dark-slate) 0%, #0F172A 100%);
-            color: var(--white);
-            padding: 4.5rem 5% 4rem;
-            border-bottom: 6px solid var(--yellow-primary);
-        }
-
-        .hero-container {
-            max-width: 1050px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-        }
-
-        .profile-photo-wrapper {
-            flex-shrink: 0;
-        }
-
-        .profile-photo {
-            width: 210px;
-            height: 210px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--yellow-primary);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-            background-color: #334155;
-        }
-
-        .hero-text {
-            flex: 1;
-        }
-
-        .badge {
-            display: inline-block;
-            background-color: var(--yellow-primary);
-            color: var(--dark-slate);
-            font-weight: 700;
-            font-size: 0.8rem;
-            padding: 0.35rem 0.85rem;
-            border-radius: 50px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 1rem;
-        }
-
-        header h1 {
-            font-family: 'Merriweather', serif;
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            line-height: 1.2;
-        }
-
-        .titles {
-            color: var(--yellow-primary);
-            font-weight: 600;
-            font-size: 1.05rem;
-            margin-bottom: 1rem;
-        }
-
-        .affiliation {
-            font-size: 1rem;
-            color: #CBD5E1;
-            margin-bottom: 1.75rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.85rem;
-        }
-
-        .btn {
-            padding: 0.7rem 1.4rem;
-            border-radius: 6px;
-            font-weight: 600;
-            text-decoration: none;
-            font-size: 0.92rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-primary {
-            background-color: var(--yellow-primary);
-            color: var(--dark-slate);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--yellow-accent);
-            color: var(--white);
-        }
-
-        .btn-outline {
-            border: 2px solid var(--yellow-primary);
-            color: var(--yellow-primary);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--yellow-primary);
-            color: var(--dark-slate);
-        }
-
-        /* Main Content */
-        main {
-            max-width: 1050px;
-            margin: 0 auto;
-            padding: 3rem 5%;
-        }
-
-        section {
-            margin-bottom: 4rem;
-        }
-
-        h2 {
-            font-family: 'Merriweather', serif;
-            color: var(--dark-slate);
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid var(--yellow-primary);
-            display: inline-block;
-        }
-
-        /* About Box */
-        .about-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
-            border-left: 5px solid var(--yellow-primary);
-        }
-
-        .about-card p {
-            margin-bottom: 1rem;
-        }
-
-        .about-card p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Research Grid */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: var(--white);
-            padding: 1.75rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
-            border-top: 4px solid var(--yellow-primary);
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-        }
-
-        .card h3 {
-            color: var(--dark-slate);
-            margin-bottom: 0.75rem;
-            font-size: 1.2rem;
-        }
-
-        /* Publications Tabs & List */
-        .pub-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .tab-btn {
-            background-color: var(--white);
-            border: 2px solid #E2E8F0;
-            color: var(--dark-slate);
-            padding: 0.65rem 1.25rem;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .tab-btn:hover {
-            border-color: var(--yellow-primary);
-        }
-
-        .tab-btn.active {
-            background-color: var(--yellow-primary);
-            border-color: var(--yellow-primary);
-            color: var(--dark-slate);
-        }
-
-        .pub-category {
-            display: none;
-            margin-bottom: 2rem;
-        }
-
-        .pub-category.active {
-            display: block;
-        }
-
-        .category-header {
-            background-color: var(--yellow-light);
-            border-left: 4px solid var(--yellow-primary);
-            padding: 0.85rem 1.25rem;
-            margin-bottom: 1.25rem;
-            border-radius: 0 8px 8px 0;
-            font-weight: 700;
-            color: var(--dark-slate);
-        }
-
-        .pub-list {
-            list-style: none;
-        }
-
-        .pub-item {
-            background: var(--white);
-            padding: 1.15rem 1.4rem;
-            border-radius: 8px;
-            margin-bottom: 0.9rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-            border-left: 4px solid var(--yellow-primary);
-        }
-
-        .pub-title {
-            font-weight: 700;
-            color: var(--dark-slate);
-            display: block;
-            margin-bottom: 0.25rem;
-            font-size: 1rem;
-        }
-
-        .pub-authors {
-            font-size: 0.9rem;
-            color: var(--text-main);
-            display: block;
-            margin-bottom: 0.2rem;
-        }
-
-        .pub-meta {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .pub-meta a {
-            color: #B47B00;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .pub-meta a:hover {
-            text-decoration: underline;
-        }
-
-        /* Contact & Links */
-        .contact-box {
-            background-color: var(--yellow-light);
-            border: 2px solid var(--yellow-primary);
-            border-radius: 10px;
-            padding: 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .contact-box h3 {
-            color: var(--dark-slate);
-            margin-bottom: 0.5rem;
-        }
-
-        footer {
-            background-color: var(--dark-slate);
-            color: #94A3B8;
-            text-align: center;
-            padding: 2rem 5%;
-            font-size: 0.9rem;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-main); background-color: var(--bg-light); line-height: 1.6; }
+        nav { background-color: var(--white); border-bottom: 3px solid var(--yellow-primary); position: sticky; top: 0; z-index: 100; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-brand { font-family: 'Merriweather', serif; font-weight: 700; color: var(--dark-slate); font-size: 1.1rem; text-decoration: none; }
+        .nav-brand span { color: var(--yellow-accent); }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark-slate); font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--yellow-accent); }
+        header { background: linear-gradient(135deg, var(--dark-slate) 0%, #0F172A 100%); color: var(--white); padding: 4.5rem 5% 4rem; border-bottom: 6px solid var(--yellow-primary); }
+        .hero-container { max-width: 1050px; margin: 0 auto; display: flex; align-items: center; gap: 2.5rem; }
+        .profile-photo { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 5px solid var(--yellow-primary); box-shadow: 0 8px 20px rgba(0,0,0,0.3); flex-shrink: 0; background-color: #334155; }
+        .hero-text { flex: 1; }
+        .badge { display: inline-block; background-color: var(--yellow-primary); color: var(--dark-slate); font-weight: 700; font-size: 0.8rem; padding: 0.35rem 0.85rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; }
+        header h1 { font-family: 'Merriweather', serif; font-size: 2.5rem; margin-bottom: 0.5rem; line-height: 1.2; }
+        .titles { color: var(--yellow-primary); font-weight: 600; font-size: 1.05rem; margin-bottom: 1rem; }
+        .affiliation { font-size: 1rem; color: #CBD5E1; margin-bottom: 1.75rem; }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+        .btn { padding: 0.7rem 1.4rem; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 0.92rem; transition: all 0.2s ease; }
+        .btn-primary { background-color: var(--yellow-primary); color: var(--dark-slate); }
+        .btn-primary:hover { background-color: var(--yellow-accent); color: var(--white); }
+        .btn-outline { border: 2px solid var(--yellow-primary); color: var(--yellow-primary); }
+        .btn-outline:hover { background-color: var(--yellow-primary); color: var(--dark-slate); }
+        main { max-width: 1050px; margin: 0 auto; padding: 3rem 5%; }
+        section { margin-bottom: 4rem; }
+        h2 { font-family: 'Merriweather', serif; color: var(--dark-slate); font-size: 1.8rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 3px solid var(--yellow-primary); display: inline-block; }
+        .about-card { background: var(--white); padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.04); border-left: 5px solid var(--yellow-primary); }
+        .about-card p { margin-bottom: 1rem; }
+        .about-card p:last-child { margin-bottom: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--white); padding: 1.75rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.04); border-top: 4px solid var(--yellow-primary); }
+        .card h3 { color: var(--dark-slate); margin-bottom: 0.75rem; font-size: 1.2rem; }
+        .pub-tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .tab-btn { background: var(--white); border: 2px solid #E2E8F0; color: var(--dark-slate); padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .tab-btn.active { background: var(--yellow-primary); border-color: var(--yellow-primary); }
+        .pub-category { display: none; margin-bottom: 2rem; }
+        .pub-category.active { display: block; }
+        .category-header { background: var(--yellow-light); border-left: 4px solid var(--yellow-primary); padding: 0.75rem 1.2rem; margin-bottom: 1rem; font-weight: 700; }
+        .pub-list { list-style: none; }
+        .pub-item { background: var(--white); padding: 1.15rem 1.4rem; border-radius: 8px; margin-bottom: 0.9rem; box-shadow: 0 2px 4px rgba(0,0,0,0.03); border-left: 4px solid var(--yellow-primary); }
+        .pub-title { font-weight: 700; color: var(--dark-slate); display: block; margin-bottom: 0.25rem; }
+        .pub-authors { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+        .pub-meta { font-size: 0.85rem; color: var(--text-muted); }
+        .pub-meta a { color: #B47B00; font-weight: 600; text-decoration: none; }
+        .contact-box { background-color: var(--yellow-light); border: 2px solid var(--yellow-primary); border-radius: 10px; padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        footer { background-color: var(--dark-slate); color: #94A3B8; text-align: center; padding: 2rem 5%; font-size: 0.9rem; }
         @media (max-width: 768px) {
-            .hero-container {
-                flex-direction: column;
-                text-align: center;
-                gap: 1.75rem;
-            }
-            .hero-buttons {
-                justify-content: center;
-            }
+            .hero-container { flex-direction: column; text-align: center; }
+            .hero-buttons { justify-content: center; }
             header h1 { font-size: 2rem; }
             .nav-links { display: none; }
         }
     </style>
 </head>
 <body>
-
     <nav>
         <a href="#" class="nav-brand">Prof. <span>C. R. Hermosilla</span></a>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <header>
+        <div class="hero-container">
+            <img src="profile.jpg" alt="Prof. Dr. Carlos R. Hermosilla" class="profile-photo">
+            <div class="hero-text">
+                <span class="badge">Justus Liebig University Giessen (JLU)</span>
+                <h1>Prof. Dr. Dr. habil. Carlos R. Hermosilla</h1>
+                <p class="titles">DVM, Dr. med. vet., Dr. habil., DipEVPC, EBVS® European Veterinary Specialist in Parasitology</p>
+                <p class="affiliation">Professor at the Institute of Parasitology, Biomedical Research Center Seltersberg (BFS), Justus Liebig University Giessen, Germany &amp; Honorary / Visiting Professor (UACH &amp; UFRO, Chile).</p>
+                <div class="hero-buttons">
+                    <a href="https://google.com" target="_blank" class="btn btn-primary">Google Scholar Profile</a>
+                    <a href="https://researchgate.net" target="_blank" class="btn btn-outline">ResearchGate</a>
+                    <a href="#contact" class="btn btn-outline">Contact &amp; Lab</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section id="about">
+            <h2>Academic Biography</h2>
+            <div class="about-card">
+                <p><strong>Carlos Rodrigo Hermosilla</strong> is a veterinary parasitologist and immunologist based at the <strong>Institute of Parasitology</strong> at <a href="https://uni-giessen.de" target="_blank" style="color: #B47B00; font-weight: 600;">Justus Liebig University Giessen (JLU)</a> in Germany, where he also heads the Parasitological Diagnostics Unit.</p>
+                <p>His scientific career bridges host-parasite interactions, innate cellular immunity, and wildlife conservation medicine. In addition to his work in Germany (including projects within the LOEWE Centre DRUID), he maintains strong international collaborations with Latin American institutions, holding Honorary and Visiting Professorships at the Universidad Austral de Chile (UACH) and the Universidad de La Frontera (UFRO).</p>
+            </div>
+        </section>
+        <section id="research">
+            <h2>Research Focus</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Innate Immunity &amp; NETosis</h3>
+                    <p>Investigating neutrophil and leukocyte extracellular trap (NET) formation as an ancient host defense mechanism against apicomplexan parasites (<em>Eimeria</em>, <em>Besnoitia</em>, <em>Toxoplasma</em>, <em>Cryptosporidium</em>) and helminths.</p>
+                </div>
+                <div class="card">
+                    <h3>Wildlife Parasitology</h3>
+                    <p>Monitoring emerging parasitic diseases and anthropogenic impacts in terrestrial and marine wildlife, including free-ranging pinnipeds, cetaceans, reptiles, and endangered mammalian species.</p>
+                </div>
+                <div class="card">
+                    <h3>Host-Endothelial Interactions</h3>
+
+                    ---
+
+### Parte 2: Copia y pega esta SEGUNDA MITAD justo debajo de la Parte 1 (sin borrar la Parte 1)
+
+```html
+        <section id="publications">
+            <h2>Publications</h2>
+            <div class="pub-tabs">
+                <button class="tab-btn active" onclick="filterPubs('all', this)">All Publications (20)</button>
+                <button class="tab-btn" onclick="filterPubs('immunology', this)">Immunology &amp; Host-Parasite Interactions (16)</button>
+                <button class="tab-btn" onclick="filterPubs('wildlife', this)">Wildlife &amp; Veterinary Parasitology (4)</button>
+            </div>
+
+            <div id="sec-immunology" class="pub-category active">
+                <div class="category-header">Immunology, NETosis &amp; Host-Cell Interactions</div>
+                <ul class="pub-list">
+                    <li class="pub-item">
+                        <span class="pub-title">Presence of neutrophil extracellular traps (NETs) in different types of human urinary tract infections (UTI). A pilot study.</span>
+                        <span class="pub-authors">Schröder Alvarez L, Conejeros I, Espinosa G, Salinas-Varas C, Ott B, Weigel M, Imirzalioglu C, Fritzenwanker M, Windhorst AC, Hain T, Taubert A, <strong>Hermosilla C</strong>, Wagenlehner F.</span>
+                        <span class="pub-meta"><em>Front Immunol.</em> 2026; 17:1745166. <a href="https://doi.org/10.3389/fimmu.2026.1745166" target="_blank">DOI: 10.3389/fimmu.2026.1745166</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title"><em>Giardia intestinalis</em> trophozoites activate human PMN and induce NET formation but dampen neutrophil ROS production.</span>
+                        <span class="pub-authors">Salinas-Varas C, Bezerra TL, Rojas-Barón L, Gondim LFP, Wagenlehner F, Gärtner U, Taubert A, <strong>Hermosilla C</strong>, Conejeros I.</span>
+                        <span class="pub-meta"><em>Front Immunol.</em> 2026; 17:1724948. <a href="https://doi.org/10.3389/fimmu.2026.1724948" target="_blank">DOI: 10.3389/fimmu.2026.1724948</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Early responses of primary human and bovine monocytes, monocytic THP-1 cells and THP-1 cell-derived macrophages to vital <em>Toxoplasma gondii</em> tachyzoites.</span>
+                        <span class="pub-authors">Hanke D, Velásquez ZD, Büttner K, Krueger A, Ross R, Hecker A, Mazurek S, Grau V, Taubert A, <strong>Hermosilla C</strong>, Richter K, Conejeros I.</span>
+                        <span class="pub-meta"><em>Front Immunol.</em> 2025; 16:1683634. <a href="https://doi.org/10.3389/fimmu.2025.1683634" target="_blank">DOI: 10.3389/fimmu.2025.1683634</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Antioxidants as Modulators of NETosis: Mechanisms, Evidence, and Therapeutic Potential.</span>
+                        <span class="pub-authors">Zambrano F, Uribe P, Schulz M, <strong>Hermosilla C</strong>, Taubert A, Sánchez R.</span>
+                        <span class="pub-meta"><em>Int J Mol Sci.</em> 2025; 26(11):5272. <a href="https://doi.org/10.3390/ijms26115272" target="_blank">DOI: 10.3390/ijms26115272</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Human dendritic cell interactions with the zoonotic parasite <em>Cryptosporidium parvum</em> result in activation and maturation.</span>
+                        <span class="pub-authors">Ross R, Hasheminasab SS, Conejeros I, Gärtner U, Kamena F, Krueger A, Taubert A, <strong>Hermosilla C</strong>.</span>
+                        <span class="pub-meta"><em>Front Immunol.</em> 2024; 15:1388366. <a href="https://doi.org/10.3389/fimmu.2024.1388366" target="_blank">DOI: 10.3389/fimmu.2024.1388366</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title"><em>Besnoitia besnoiti</em>-induced neutrophil clustering and neutrophil extracellular trap formation depend on P2X1 purinergic receptor signaling.</span>
+                        <span class="pub-authors">Espinosa G, Conejeros I, Rojas-Barón L, <strong>Hermosilla CR</strong>, Taubert A.</span>
+                        <span class="pub-meta"><em>Front Immunol.</em> 2023; 14:1244068. <a href="https://doi.org/10.3389/fimmu.2023.1244068" target="_blank">DOI: 10.3389/fimmu.2023.1244068</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Mass Spectrometry Imaging of In Vitro <em>Cryptosporidium parvum</em>-Infected Cells and Host Tissue.</span>
+                        <span class="pub-authors">Anschütz NH, Gerbig S, Ghezellou P, Silva LMR, Vélez JD, <strong>Hermosilla CR</strong>, Taubert A, Spengler B.</span>
+                        <span class="pub-meta"><em>Biomolecules.</em> 2023; 13(8):1200. <a href="https://doi.org/10.3390/biom13081200" target="_blank">DOI: 10.3390/biom13081200</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Broad anti-pathogen potential of DEAD box RNA helicase eIF4A-targeting rocaglates.</span>
+                        <span class="pub-authors">Obermann W, Azri MFD, Konopka L, Schmidt N, Magari F, Sherman J, Silva LMR, <strong>Hermosilla C</strong>, et al.</span>
+                        <span class="pub-meta"><em>Sci Rep.</em> 2023; 13(1):9297. <a href="https://doi.org/10.1038/s41598-023-35765-6" target="_blank">DOI: 10.1038/s41598-023-35765-6</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Dynamics of cell cycle proteins involved in <em>Toxoplasma gondii</em>-induced bovine NET formation.</span>
+                        <span class="pub-authors">Velásquez ZD, Peixoto R, Gärtner U, <strong>Hermosilla C</strong>, Taubert A, Conejeros I.</span>
+                        <span class="pub-meta"><em>Front Immunol.</em> 2023; 14:1125667. <a href="https://doi.org/10.3389/fimmu.2023.1125667" target="_blank">DOI: 10.3389/fimmu.2023.1125667</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title"><em>Neospora caninum</em>-induced NETosis in canine colostral polymorphonuclear neutrophils.</span>
+                        <span class="pub-authors">Demattio L, Conejeros I, Grob D, Gärtner U, Taubert A, <strong>Hermosilla C</strong>, Wehrend A.</span>
+                        <span class="pub-meta"><em>J Reprod Immunol.</em> 2022; 154:103749. <a href="https://doi.org/10.1016/j.jri.2022.103749" target="_blank">DOI: 10.1016/j.jri.2022.103749</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Editorial: The emerging role of metabolism and metabolic-related receptors on neutrophil extracellular traps (NET) formation.</span>
+                        <span class="pub-authors">Burgos RA, Werling D, <strong>Hermosilla CR</strong>.</span>
+                        <span class="pub-meta"><em>Front Immunol.</em> 2022; 13:1028228. <a href="https://doi.org/10.3389/fimmu.2022.1028228" target="_blank">DOI: 10.3389/fimmu.2022.1028228</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Octaarginine Improves the Efficacy of Nitazoxanide against <em>Cryptosporidium parvum</em>.</span>
+                        <span class="pub-authors">Nguyen-Ho-Bao T, Ambe LA, Berberich M, <strong>Hermosilla C</strong>, Taubert A, Daugschies A, Kamena F.</span>
+                        <span class="pub-meta"><em>Pathogens.</em> 2022; 11(6):653. <a href="https://doi.org/10.3390/pathogens11060653" target="_blank">DOI: 10.3390/pathogens11060653</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title"><em>Besnoitia besnoiti</em>-driven endothelial host cell cycle alteration.</span>
+                        <span class="pub-authors">Velásquez ZD, Lopez-Osorio S, Pervizaj-Oruqaj L, Herold S, <strong>Hermosilla C</strong>, Taubert A.</span>
+                        <span class="pub-meta"><em>Parasitol Res.</em> 2020; 119(8):2563-2577. <a href="https://doi.org/10.1007/s00436-020-06744-x" target="_blank">DOI: 10.1007/s00436-020-06744-x</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Metabolic requirements of <em>Besnoitia besnoiti</em> tachyzoite-triggered NETosis.</span>
+                        <span class="pub-authors">Zhou E, Conejeros I, Gärtner U, Mazurek S, <strong>Hermosilla C</strong>, Taubert A.</span>
+                        <span class="pub-meta"><em>Parasitol Res.</em> 2020; 119(2):545-557. <a href="https://doi.org/10.1007/s00436-019-06543-z" target="_blank">DOI: 10.1007/s00436-019-06543-z</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">The intriguing host innate immune response: novel anti-parasitic defence by neutrophil extracellular traps.</span>
+                        <span class="pub-authors"><strong>Hermosilla C</strong>, Caro TM, Silva LM, Ruiz A, Taubert A.</span>
+                        <span class="pub-meta"><em>Parasitology.</em> 2014; 141(11):1489-98. <a href="https://doi.org/10.1017/S0031182014000316" target="_blank">DOI: 10.1017/S0031182014000316</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title"><em>Eimeria bovis</em>: an update on parasite-host cell interactions.</span>
