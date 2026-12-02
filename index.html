@@ -1361,6 +1361,14 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         document.getElementById('count-imm').textContent = immCount;
         document.getElementById('count-wild').textContent = wildCount;
         document.getElementById('count-all').textContent = immCount + wildCount;
+
+        document.querySelectorAll('.pub-meta a').forEach(link => {
+            const text = link.textContent.trim();
+            if (text.startsWith('DOI:')) {
+                const doiCode = text.replace('DOI:', '').trim();
+                link.href = 'https://doi.org' + doiCode;
+            }
+        });
     });
 
     function filterPubs(category, btn) {
@@ -1372,6 +1380,7 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         wild.classList.toggle('active', category === 'all' || category === 'wildlife');
     }
 </script>
+
 </body>
 </html>
 
