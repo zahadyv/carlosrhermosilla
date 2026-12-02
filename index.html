@@ -206,4 +206,70 @@
                         <span class="pub-meta"><em>Parasitology.</em> 2014; 141(11):1489-98. <a href="https://doi.org/10.1017/S0031182014000316" target="_blank">DOI: 10.1017/S0031182014000316</a></span>
                     </li>
                     <li class="pub-item">
+                                           <li class="pub-item">
                         <span class="pub-title"><em>Eimeria bovis</em>: an update on parasite-host cell interactions.</span>
+                        <span class="pub-authors"><strong>Hermosilla C</strong>, Ruiz A, Taubert A.</span>
+                        <span class="pub-meta"><em>Int J Med Microbiol.</em> 2012; 302(4-5):210-5. <a href="https://doi.org" target="_blank">DOI: 10.1016/j.ijmm.2012.07.002</a></span>
+                    </li>
+                </ul>
+            </div>
+
+            <div id="sec-wildlife" class="pub-category active">
+                <div class="category-header">Wildlife, Zoonotic &amp; Veterinary Parasitology</div>
+                <ul class="pub-list">
+                    <li class="pub-item">
+                        <span class="pub-title">Organ Tropism of <em>Angiostrongylus vasorum</em> Larval Stages in Infected African Giant Snails (<em>Lissachatina fulica</em>).</span>
+                        <span class="pub-authors">Dusch A, Segeritz L, Henrich M, Taubert A, <strong>Hermosilla C</strong>.</span>
+                        <span class="pub-meta"><em>Pathogens.</em> 2024; 13(11):946. <a href="https://doi.org" target="_blank">DOI: 10.3390/pathogens13110946</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Metaphylactic strategies using toltrazuril against coccidiosis in goat kids.</span>
+                        <span class="pub-authors">Guedes AC, Conde-Felipe M, Barba E, Molina JM, Del Carmen Muñoz M, Ferrer O, Martín S, <strong>Hermosilla C</strong>, Taubert A, Ruiz A.</span>
+                        <span class="pub-meta"><em>Vet Parasitol.</em> 2024; 327:110133. <a href="https://doi.org" target="_blank">DOI: 10.1016/j.vetpar.2024.110133</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title">Presence of <em>Spirometra mansoni</em>, Causative Agent of Sparganosis, in South America.</span>
+                        <span class="pub-authors">Brabec J, Uribe M, Chaparro-Gutiérrez JJ, <strong>Hermosilla C</strong>.</span>
+                        <span class="pub-meta"><em>Emerg Infect Dis.</em> 2022; 28(11):2347-2350. <a href="https://doi.org" target="_blank">DOI: 10.3201/eid2811.220529</a></span>
+                    </li>
+                    <li class="pub-item">
+                        <span class="pub-title"><em>Angiostrongylus vasorum</em> and <em>Aelurostrongylus abstrusus</em>: Neglected and underestimated parasites in South America.</span>
+                        <span class="pub-authors">Penagos-Tabares F, Lange MK, Chaparro-Gutiérrez JJ, Taubert A, <strong>Hermosilla C</strong>.</span>
+                        <span class="pub-meta"><em>Parasit Vectors.</em> 2018; 11(1):208. <a href="https://doi.org" target="_blank">DOI: 10.1186/s13071-018-2765-0</a></span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Academic Contact</h2>
+            <div class="contact-box">
+                <div>
+                    <h3>Institute Address</h3>
+                    <p>Institute of Parasitology<br>Biomedical Research Center Seltersberg (BFS)<br>Justus Liebig University Giessen<br>Schubertstr. 81, 35392 Giessen, Germany</p>
+                </div>
+                <div>
+                    <h3>Direct Contact</h3>
+                    <p><strong>Email:</strong> Carlos.R.Hermosilla@vetmed.uni-giessen.de<br><strong>Phone:</strong> +49 641 99-38457<br><strong>Department:</strong> <a href="https://uni-giessen.de" target="_blank" style="color: #B47B00; font-weight: 600;">JLU Parasitology Diagnostics</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Prof. Dr. Carlos R. Hermosilla — Justus Liebig University Giessen. Hosted on GitHub Pages.</p>
+    </footer>
+
+    <script>
+        function filterPubs(category, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const imm = document.getElementById('sec-immunology');
+            const wild = document.getElementById('sec-wildlife');
+            imm.classList.toggle('active', category === 'all' || category === 'immunology');
+            wild.classList.toggle('active', category === 'all' || category === 'wildlife');
+        }
+    </script>
+</body>
+</html>
+
