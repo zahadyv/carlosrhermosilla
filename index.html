@@ -1089,14 +1089,12 @@
     <span class="pub-authors">Maksimov P, <strong>Hermosilla C</strong>, Taubert A, Staubach C, Sauter-Louis C, Conraths FJ, Vrhovec MG, Pantchev N.</span>
     <span class="pub-meta"><em>Parasit Vectors.</em> 2017; 10(1):108. <a href="https://doi.org" target="_blank">DOI: 10.1186/s13071-017-2054-3</a></span>
 </li>
-
-                    <li class="pub-item">
-    <span class="pub-title">Geographical Distribution and
-        <li class="pub-item">
-    <span class="pub-title">The Cellular Innate Immune Response of the Invasive Pest Insect <em>Drosophila suzukii</em> against <em>Pseudomonas entomophila</em> Involves the Release of Extracellular Traps.</span>
-    <span class="pub-authors">Carrau T, Thümecke S, Silva LMR, Perez-Bravo D, Gärtner U, Taubert A, <strong>Hermosilla C</strong>, Vilcinskas A, Lee KZ.</span>
-    <span class="pub-meta"><em>Cells.</em> 2021; 10(12):3320. <a href="https://doi.org" target="_blank">DOI: 10.3390/cells10123320</a></span>
+    <li class="pub-item">
+    <span class="pub-title">Geographical Distribution and Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhstan.</span>
+    <span class="pub-authors">Almysheva T, Uakhit R, Smagulova A, Sembaeva Z, Lider L, Sidikhov B, <strong>Hermosilla C</strong>, Dusmagambetov M, Kiyan V.</span>
+    <span class="pub-meta"><em>Animals (Basel).</em> 2026; 16(16):2612. <a href="https://doi.org" target="_blank">DOI: 10.3390/ani16162612</a></span>
 </li>
+
 <li class="pub-item">
     <span class="pub-title">First Metabolic Insights into <em>Ex Vivo Cryptosporidium parvum</em>-Infected Bovine Small Intestinal Explants Studied under Physioxic Conditions.</span>
     <span class="pub-authors">Vélez J, Silva LMR, Gärtner U, Daugschies A, Mazurek S, <strong>Hermosilla C</strong>, Taubert A.</span>
@@ -1354,7 +1352,7 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         <p>&copy; 2026 Prof. Dr. Carlos R. Hermosilla — Personal Webpage</p>
     </footer>
 
-    <script>
+        <script>
     document.addEventListener("DOMContentLoaded", function() {
         const immCount = document.querySelectorAll('#sec-immunology .pub-item').length;
         const wildCount = document.querySelectorAll('#sec-wildlife .pub-item').length;
@@ -1365,8 +1363,9 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         document.querySelectorAll('.pub-meta a').forEach(link => {
             const text = link.textContent.trim();
             if (text.startsWith('DOI:')) {
-                const doiCode = text.replace('DOI:', '').trim();
-                link.href = 'https://doi.org' + doiCode;
+                const doiCode = text.replace('DOI:', '').replace(/\s+/g, '');
+                link.setAttribute('href', 'https://doi.org' + doiCode);
+                link.setAttribute('rel', 'noopener noreferrer');
             }
         });
     });
@@ -1379,7 +1378,8 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         imm.classList.toggle('active', category === 'all' || category === 'immunology');
         wild.classList.toggle('active', category === 'all' || category === 'wildlife');
     }
-</script>
+    </script>
+
 
 </body>
 </html>
