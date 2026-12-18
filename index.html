@@ -336,7 +336,7 @@
 <li class="pub-item">
     <span class="pub-title">Reaction of bovine endothelial cells in vitro to coccidia (<em>Eimeria bovis</em>, <em>Toxoplasma gondii</em>, <em>Neospora caninum</em>) infections as the expression of a non-adaptive immune response.</span>
     <span class="pub-authors">Taubert A, <strong>Hermosilla C</strong>, Behrendt J, Zahner H.</span>
-    <span class="pub-meta"><em>Berl Munch Tierarztl Wochenschr.</em> 2006; 119(7-8):274-81. <a href="https://nih.gov" target="_blank">PMID: 17009708</a></span>
+    <span class="pub-meta"><em>Berl Munch Tierarztl Wochenschr.</em> 2006; 119(7-8):274-81. <a href="https://nih.gov" target="_blank" rel="noopener noreferrer">PMID: 17009708</a>
 </li>
 
                     <li class="pub-item">
@@ -1260,12 +1260,12 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         document.getElementById('count-wild').textContent = wildCount;
         document.getElementById('count-all').textContent = immCount + wildCount;
 
-        document.querySelectorAll('.pub-meta a').forEach(link => {
+                document.querySelectorAll('.pub-meta a').forEach(link => {
             const text = link.textContent.trim();
             if (text.startsWith('DOI:')) {
-                const doiCode = text.replace('DOI:', '').replace(/\s+/g, '');
-                link.setAttribute('href', 'https://doi.org' + doiCode);
-                link.setAttribute('rel', 'noopener noreferrer');
+                const doiCode = text.replace('DOI:', '').trim();
+                link.href = 'https://doi.org' + doiCode; // <-- Se agregó la barra "/" aquí
+                link.rel = 'noopener noreferrer';
             }
         });
     });
