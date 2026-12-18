@@ -49,38 +49,43 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
         .card { background: var(--white); padding: 1.75rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.04); border-top: 4px solid var(--yellow-primary); }
         .card h3 { color: var(--dark-slate); margin-bottom: 0.75rem; font-size: 1.2rem; }
-        .pub-tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
-        .tab-btn { background: var(--white); border: 2px solid #E2E8F0; color: var(--dark-slate); padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
-        .tab-btn.active { background: var(--yellow-primary); border-color: var(--yellow-primary); }
-        .pub-category { display: none; margin-bottom: 2rem; }
-        .pub-category.active { display: block; }
-        .category-header { background: var(--yellow-light); border-left: 4px solid var(--yellow-primary); padding: 0.75rem 1.2rem; margin-bottom: 1rem; font-weight: 700; }
+                /* --- ESTILOS PARA TEAM (ESTILO TARJETAS CON FOTO) --- */
+        .team-group { margin-bottom: 2.5rem; }
+        .team-group-title { font-family: 'Merriweather', serif; font-size: 1.25rem; color: var(--dark-slate); margin-bottom: 1.25rem; padding-left: 0.75rem; border-left: 4px solid var(--yellow-primary); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+        .member-card { background: var(--white); padding: 1.75rem 1.4rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.04); border-top: 4px solid var(--yellow-primary); text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .member-card:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.07); }
+        .member-photo { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid var(--yellow-primary); margin: 0 auto 1rem; display: block; background-color: var(--yellow-light); }
+        .member-initials { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--yellow-primary); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; background-color: var(--yellow-light); color: var(--dark-slate); font-family: 'Merriweather', serif; font-weight: 700; font-size: 1.6rem; }
+        .member-card h3 { color: var(--dark-slate); font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .member-role { color: var(--yellow-accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.75rem; }
+        .member-topic { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+
+        /* --- ESTILOS PARA CAJAS DESPLEGABLES DE PUBLICACIONES --- */
+        .pub-boxes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .pub-box-card { background: var(--white); padding: 1.75rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.04); border-top: 4px solid var(--yellow-primary); cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .pub-box-card:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.08); }
+        .pub-box-card.active-box { background-color: var(--yellow-light); border-color: var(--yellow-accent); }
+        .pub-box-card h3 { color: var(--dark-slate); font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .pub-box-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+        .pub-box-action { font-weight: 700; font-size: 0.9rem; color: #B47B00; display: flex; align-items: center; justify-content: space-between; }
+        
+        .pub-category { display: none; margin-top: 1rem; animation: fadeIn 0.25s ease; }
+        .pub-category.open { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .category-header { background: var(--yellow-light); border-left: 4px solid var(--yellow-primary); padding: 0.85rem 1.2rem; margin-bottom: 1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; border-radius: 0 6px 6px 0; }
+        .btn-close-pubs { background: var(--white); border: 1px solid #CBD5E1; padding: 0.3rem 0.75rem; border-radius: 5px; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--dark-slate); }
+        .btn-close-pubs:hover { background: var(--yellow-primary); border-color: var(--yellow-primary); }
+
         .pub-list { list-style: none; }
         .pub-item { background: var(--white); padding: 1.15rem 1.4rem; border-radius: 8px; margin-bottom: 0.9rem; box-shadow: 0 2px 4px rgba(0,0,0,0.03); border-left: 4px solid var(--yellow-primary); }
         .pub-title { font-weight: 700; color: var(--dark-slate); display: block; margin-bottom: 0.25rem; }
         .pub-authors { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
         .pub-meta { font-size: 0.85rem; color: var(--text-muted); }
         .pub-meta a { color: #B47B00; font-weight: 600; text-decoration: none; }
+        .pub-meta a:hover { text-decoration: underline; }
 
-                .pub-item.hidden-pub { display: none; }
-        .btn-toggle-pubs {
-            display: inline-block;
-            margin-top: 0.75rem;
-            background-color: var(--white);
-            border: 2px solid var(--yellow-primary);
-            color: var(--dark-slate);
-            padding: 0.6rem 1.25rem;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .btn-toggle-pubs:hover {
-            background-color: var(--yellow-primary);
-        }
-
-        .contact-box { background-color: var(--yellow-light); border: 2px solid var(--yellow-primary); border-radius: 10px; padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
         footer { background-color: var(--dark-slate); color: #94A3B8; text-align: center; padding: 2rem 5%; font-size: 0.9rem; }
         @media (max-width: 768px) {
             .hero-container { flex-direction: column; text-align: center; }
@@ -151,19 +156,47 @@
             </div>
         </section>
 
-                <section id="team">
+                       <section id="team">
             <h2>Research Team</h2>
 
             <div class="team-group">
-                <div class="team-role-badge">Habilitation Candidates (Habilitanden)</div>
+                <h3 class="team-group-title">Habilitation Candidates (Habilitanden)</h3>
                 <div class="team-grid">
                     <div class="member-card">
-                        <div class="member-name">Dr. med. vet. Nombre Apellido</div>
-                        <div class="member-degree">Postdoctoral Researcher / Habilitand</div>
-                        <div class="member-topic">Research focus: Host-parasite interactions and innate immunity (JLU Giessen).</div>
+                        <!-- Si tienes foto, usa: <img src="nombre.jpg" alt="Nombre" class="member-photo"> -->
+                        <div class="member-initials">IC</div>
+                        <h3>Dr. Iván Conejeros</h3>
+                        <div class="member-role">Habilitation Candidate / Postdoctoral Researcher</div>
+                        <p class="member-topic">Metabolic signaling and innate immune responses during apicomplexan-induced NETosis.</p>
                     </div>
                 </div>
             </div>
+
+            <div class="team-group">
+                <h3 class="team-group-title">PhD Students (Doktoranden)</h3>
+                <div class="team-grid">
+                    <div class="member-card">
+                        <div class="member-initials">PhD</div>
+                        <h3>Nombre Apellido, DVM / M.Sc.</h3>
+                        <div class="member-role">Doctoral Candidate (Dr. med. vet. / Dr. rer. nat.)</div>
+                        <p class="member-topic">Research focus: Host-parasite interactions and leukocyte extracellular traps at JLU Giessen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-group">
+                <h3 class="team-group-title">External PhD Students (Externe Doktoranden)</h3>
+                <div class="team-grid">
+                    <div class="member-card">
+                        <div class="member-initials">EXT</div>
+                        <h3>Nombre Apellido, DVM</h3>
+                        <div class="member-role">External Doctoral Candidate (UACH / UFRO / International)</div>
+                        <p class="member-topic">Research focus: Wildlife parasitology, marine mammals, and zoonotic pathogens.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
 
             <div class="team-group">
                 <div class="team-role-badge">PhD Students (Doktoranden)</div>
@@ -191,11 +224,37 @@
 
              <section id="publications">
             <h2>Publications</h2>
-            <div class="pub-tabs">
-    <button class="tab-btn active" onclick="filterPubs('all', this)">All Publications (<span id="count-all">0</span>)</button>
-    <button class="tab-btn" onclick="filterPubs('immunology', this)">Immunology &amp; Host-Parasite Interactions (<span id="count-imm">0</span>)</button>
-    <button class="tab-btn" onclick="filterPubs('wildlife', this)">Wildlife &amp; Veterinary Parasitology (<span id="count-wild">0</span>)</button>
+                   <section id="publications">
+            <h2>Peer-Reviewed Publications</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Click on a research area below to expand or hide its peer-reviewed publications (<strong id="count-all">0</strong> total).</p>
+
+            <div class="pub-boxes-grid">
+                <div class="pub-box-card" id="box-immunology" onclick="togglePubBox('immunology')">
+                    <div>
+                        <h3>Immunology, NETosis &amp; Host-Cell Interactions</h3>
+                        <p>Innate cellular defense mechanisms, extracellular trap formation, and metabolic modulation by apicomplexan parasites and helminths.</p>
+                    </div>
+                    <div class="pub-box-action">
+                        <span>Click to view/hide publications (<span id="count-imm">0</span>)</span>
+                        <span id="arrow-immunology">↓</span>
+                    </div>
+                </div>
+
+                <div class="pub-box-card" id="box-wildlife" onclick="togglePubBox('wildlife')">
+                    <div>
+                        <h3>Wildlife, Zoonotic &amp; Veterinary Parasitology</h3>
+                        <p>Epidemiology, emerging parasitic diseases, and conservation medicine in terrestrial and marine wildlife worldwide.</p>
+                    </div>
+                    <div class="pub-box-action">
+                        <span>Click to view/hide publications (<span id="count-wild">0</span>)</span>
+                        <span id="arrow-wildlife">↓</span>
+                    </div>
+                </div>
             </div>
+
+            <!-- Aquí sigue tu <div id="sec-immunology" class="pub-category"> (SIN la palabra active) -->
+            <!-- Y tu <div id="sec-wildlife" class="pub-category"> (SIN la palabra active) -->
+
 
             <div id="sec-immunology" class="pub-category active">
                 <div class="category-header">Immunology, NETosis &amp; Host-Cell Interactions</div>
@@ -1319,8 +1378,9 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         <p>&copy; 2026 Prof. Dr. Carlos R. Hermosilla — Personal Webpage</p>
     </footer>
 
-       <script>
+           <script>
     document.addEventListener("DOMContentLoaded", function() {
+        // 1. Eliminar publicaciones duplicadas automáticamente
         const seenTitles = new Set();
         document.querySelectorAll('.pub-item').forEach(item => {
             const titleEl = item.querySelector('.pub-title');
@@ -1333,12 +1393,14 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
             }
         });
 
+        // 2. Actualizar contadores en las cajas
         const immCount = document.querySelectorAll('#sec-immunology .pub-item').length;
         const wildCount = document.querySelectorAll('#sec-wildlife .pub-item').length;
         document.getElementById('count-imm').textContent = immCount;
         document.getElementById('count-wild').textContent = wildCount;
         document.getElementById('count-all').textContent = immCount + wildCount;
 
+        // 3. Arreglar todos los enlaces DOI
         const slash = String.fromCharCode(47);
         document.querySelectorAll('.pub-meta a').forEach(link => {
             const text = link.textContent.trim();
@@ -1348,46 +1410,31 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
                 link.rel = 'noopener noreferrer';
             }
         });
-
-        const initialLimit = 5;
-        document.querySelectorAll('.pub-category').forEach(category => {
-            const items = category.querySelectorAll('.pub-item');
-            if (items.length > initialLimit) {
-                items.forEach((item, index) => {
-                    if (index >= initialLimit) item.classList.add('hidden-pub');
-                });
-
-                const btn = document.createElement('button');
-                btn.className = 'btn-toggle-pubs';
-                btn.textContent = `Show all ${items.length} publications ▼`;
-                let expanded = false;
-
-                btn.addEventListener('click', () => {
-                    expanded = !expanded;
-                    items.forEach((item, index) => {
-                        if (index >= initialLimit) {
-                            item.classList.toggle('hidden-pub', !expanded);
-                        }
-                    });
-                    btn.textContent = expanded 
-                        ? 'Show fewer ▲' 
-                        : `Show all ${items.length} publications ▼`;
-                });
-
-                category.appendChild(btn);
-            }
-        });
     });
 
-    function filterPubs(category, btn) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const imm = document.getElementById('sec-immunology');
-        const wild = document.getElementById('sec-wildlife');
-        imm.classList.toggle('active', category === 'all' || category === 'immunology');
-        wild.classList.toggle('active', category === 'all' || category === 'wildlife');
+    function togglePubBox(category) {
+        const targetSec = document.getElementById('sec-' + category);
+        const targetBox = document.getElementById('box-' + category);
+        const targetArrow = document.getElementById('arrow-' + category);
+        const isAlreadyOpen = targetSec.classList.contains('open');
+
+        // Cerrar ambas primero para mantener la página limpia
+        ['immunology', 'wildlife'].forEach(cat => {
+            document.getElementById('sec-' + cat).classList.remove('open');
+            document.getElementById('box-' + cat).classList.remove('active-box');
+            document.getElementById('arrow-' + cat).textContent = '↓';
+        });
+
+        // Si estaba cerrada, abrirla y hacer scroll suave hacia ella
+        if (!isAlreadyOpen) {
+            targetSec.classList.add('open');
+            targetBox.classList.add('active-box');
+            targetArrow.textContent = '↑';
+            targetSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
     }
     </script>
+
 
 
 
