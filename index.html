@@ -106,11 +106,12 @@
 </head>
 <body>
     <nav>
-            <ul class="nav-links">
+                   <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#research">Research</a></li>
             <li><a href="#team">Team</a></li>
             <li><a href="#publications">Publications</a></li>
+            <li><a href="#positions">Open Positions</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
 
@@ -1394,6 +1395,16 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
 
         <section id="contact">
             <h2>Academic Contact</h2>
+
+                    /* --- ESTILOS PARA OPEN POSITIONS --- */
+        .positions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .position-card { background: var(--white); padding: 1.75rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.04); border-left: 5px solid var(--yellow-primary); display: flex; flex-direction: column; justify-content: space-between; }
+        .position-status { display: inline-block; background-color: var(--yellow-light); color: #B47B00; border: 1px solid var(--yellow-primary); font-weight: 700; font-size: 0.78rem; padding: 0.25rem 0.7rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 0.85rem; width: fit-content; }
+        .position-card h3 { color: var(--dark-slate); font-size: 1.15rem; margin-bottom: 0.6rem; }
+        .position-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+        .position-link { color: #B47B00; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .position-link:hover { text-decoration: underline; }
+
             <div class="contact-box">
                 <div>
                     <h3>Institute Address</h3>
