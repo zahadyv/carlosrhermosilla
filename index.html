@@ -141,17 +141,19 @@
 
 </head>
 <body>
-    <nav>
-                   <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#research">Research</a></li>
-            <li><a href="#team">Team</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#positions">Open Positions</a></li>
-            <li><a href="#contact">Contact</a></li>
+        <nav>
+        <a href="#" class="nav-brand">Prof. <span>C. R. Hermosilla</span></a>
+        <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
+            <li><a href="#research" onclick="closeMobileMenu()">Research</a></li>
+            <li><a href="#team" onclick="closeMobileMenu()">Team</a></li>
+            <li><a href="#publications" onclick="closeMobileMenu()">Publications</a></li>
+            <li><a href="#positions" onclick="closeMobileMenu()">Open Positions</a></li>
+            <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
         </ul>
-
     </nav>
+
     <header>
         <div class="hero-container">
             <img src="profile.jpg" alt="Prof. Dr. Carlos R. Hermosilla" class="profile-photo">
@@ -1474,6 +1476,14 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
     </footer>
 
            <script>
+                   function toggleMobileMenu() {
+        document.getElementById('nav-links').classList.toggle('show-menu');
+    }
+
+    function closeMobileMenu() {
+        document.getElementById('nav-links').classList.remove('show-menu');
+    }
+
     document.addEventListener("DOMContentLoaded", function() {
         // 1. Eliminar publicaciones duplicadas automáticamente
         const seenTitles = new Set();
