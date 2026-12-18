@@ -68,18 +68,28 @@
             .hero-buttons { justify-content: center; }
             header h1 { font-size: 2rem; }
             .nav-links { display: none; }
+
+        .team-group { margin-bottom: 2.5rem; }
+        .team-role-badge { display: inline-block; background-color: var(--yellow-light); color: var(--dark-slate); border-left: 4px solid var(--yellow-primary); font-weight: 700; font-size: 0.95rem; padding: 0.4rem 0.9rem; margin-bottom: 1.2rem; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+        .member-card { background: var(--white); padding: 1.4rem; border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.04); border-top: 4px solid var(--yellow-primary); }
+        .member-name { font-weight: 700; color: var(--dark-slate); font-size: 1.05rem; margin-bottom: 0.25rem; }
+        .member-degree { color: var(--yellow-accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .member-topic { font-size: 0.88rem; color: var(--text-muted); line-height: 1.45; }
+
         }
     </style>
 </head>
 <body>
     <nav>
-        <a href="#" class="nav-brand">Prof. <span>C. R. Hermosilla</span></a>
-        <ul class="nav-links">
+            <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#research">Research</a></li>
+            <li><a href="#team">Team</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
+
     </nav>
     <header>
         <div class="hero-container">
@@ -121,6 +131,44 @@
                 </div>
             </div>
         </section>
+
+                <section id="team">
+            <h2>Research Team</h2>
+
+            <div class="team-group">
+                <div class="team-role-badge">Habilitation Candidates (Habilitanden)</div>
+                <div class="team-grid">
+                    <div class="member-card">
+                        <div class="member-name">Dr. med. vet. Nombre Apellido</div>
+                        <div class="member-degree">Postdoctoral Researcher / Habilitand</div>
+                        <div class="member-topic">Research focus: Host-parasite interactions and innate immunity (JLU Giessen).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-group">
+                <div class="team-role-badge">PhD Students (Doktoranden)</div>
+                <div class="team-grid">
+                    <div class="member-card">
+                        <div class="member-name">Nombre Apellido, M.Sc. / DVM</div>
+                        <div class="member-degree">PhD Candidate — Institute of Parasitology</div>
+                        <div class="member-topic">Project: Neutrophil extracellular traps against apicomplexan parasites.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-group">
+                <div class="team-role-badge">External PhD Students (Externe Doktoranden)</div>
+                <div class="team-grid">
+                    <div class="member-card">
+                        <div class="member-name">Nombre Apellido, DVM</div>
+                        <div class="member-degree">External PhD Candidate (e.g., UACH / UFRO / International)</div>
+                        <div class="member-topic">Project: Wildlife parasitology and zoonotic pathogens.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
 
              <section id="publications">
             <h2>Publications</h2>
@@ -597,7 +645,7 @@
     <span class="pub-authors">Grob D, Conejeros I, Velásquez ZD, Preußer C, Gärtner U, Alarcón P, Burgos RA, <strong>Hermosilla C</strong>, Taubert A.</span>
     <span class="pub-meta"><em>Front Immunol.</em> 2020; 11:559561. <a href="https://doi.org" target="_blank">DOI: 10.3389/fimmu.2020.559561</a></span>
 </li>
-
+<li class="pub-item">
     <span class="pub-title"><em>Besnoitia besnoiti</em>-Induced Neutrophil Extracellular Traps (NETs): Metabolic Signature, Signaling Pathways, Receptors and Implications on Pathogenesis.</span>
     <span class="pub-authors">Turra N, Conejeros I, <strong>Hermosilla C</strong>, Burgos RA, Taubert A.</span>
     <span class="pub-meta"><em>Animals (Basel).</em> 2025; 15(22):3326. <a href="https://doi.org" target="_blank">DOI: 10.3390/ani15223326</a></span>
