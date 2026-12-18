@@ -1252,7 +1252,7 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         <p>&copy; 2026 Prof. Dr. Carlos R. Hermosilla — Personal Webpage</p>
     </footer>
 
-        <script>
+            <script>
     document.addEventListener("DOMContentLoaded", function() {
         const immCount = document.querySelectorAll('#sec-immunology .pub-item').length;
         const wildCount = document.querySelectorAll('#sec-wildlife .pub-item').length;
@@ -1260,15 +1260,16 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         document.getElementById('count-wild').textContent = wildCount;
         document.getElementById('count-all').textContent = immCount + wildCount;
 
-                       document.querySelectorAll('.pub-meta a').forEach(link => {
+        const slash = String.fromCharCode(47);
+        document.querySelectorAll('.pub-meta a').forEach(link => {
             const text = link.textContent.trim();
             if (text.startsWith('DOI:')) {
                 const doiCode = text.replace('DOI:', '').trim();
-                link.href = 'https://doi.org' + String.fromCharCode(47) + doiCode;
+                link.href = 'https:' + slash + slash + 'doi.org' + slash + doiCode;
                 link.rel = 'noopener noreferrer';
             }
         });
-
+    });
 
     function filterPubs(category, btn) {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1279,6 +1280,7 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         wild.classList.toggle('active', category === 'all' || category === 'wildlife');
     }
     </script>
+
 
 
 </body>
