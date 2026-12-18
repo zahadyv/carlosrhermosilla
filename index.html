@@ -61,6 +61,25 @@
         .pub-authors { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
         .pub-meta { font-size: 0.85rem; color: var(--text-muted); }
         .pub-meta a { color: #B47B00; font-weight: 600; text-decoration: none; }
+
+                .pub-item.hidden-pub { display: none; }
+        .btn-toggle-pubs {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background-color: var(--white);
+            border: 2px solid var(--yellow-primary);
+            color: var(--dark-slate);
+            padding: 0.6rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-toggle-pubs:hover {
+            background-color: var(--yellow-primary);
+        }
+
         .contact-box { background-color: var(--yellow-light); border: 2px solid var(--yellow-primary); border-radius: 10px; padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
         footer { background-color: var(--dark-slate); color: #94A3B8; text-align: center; padding: 2rem 5%; font-size: 0.9rem; }
         @media (max-width: 768px) {
@@ -1300,8 +1319,20 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         <p>&copy; 2026 Prof. Dr. Carlos R. Hermosilla — Personal Webpage</p>
     </footer>
 
-            <script>
+       <script>
     document.addEventListener("DOMContentLoaded", function() {
+        const seenTitles = new Set();
+        document.querySelectorAll('.pub-item').forEach(item => {
+            const titleEl = item.querySelector('.pub-title');
+            if (!titleEl) return;
+            const normTitle = titleEl.textContent.trim().toLowerCase();
+            if (seenTitles.has(normTitle)) {
+                item.remove();
+            } else {
+                seenTitles.add(normTitle);
+            }
+        });
+
         const immCount = document.querySelectorAll('#sec-immunology .pub-item').length;
         const wildCount = document.querySelectorAll('#sec-wildlife .pub-item').length;
         document.getElementById('count-imm').textContent = immCount;
@@ -1317,6 +1348,35 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
                 link.rel = 'noopener noreferrer';
             }
         });
+
+        const initialLimit = 5;
+        document.querySelectorAll('.pub-category').forEach(category => {
+            const items = category.querySelectorAll('.pub-item');
+            if (items.length > initialLimit) {
+                items.forEach((item, index) => {
+                    if (index >= initialLimit) item.classList.add('hidden-pub');
+                });
+
+                const btn = document.createElement('button');
+                btn.className = 'btn-toggle-pubs';
+                btn.textContent = `Show all ${items.length} publications ▼`;
+                let expanded = false;
+
+                btn.addEventListener('click', () => {
+                    expanded = !expanded;
+                    items.forEach((item, index) => {
+                        if (index >= initialLimit) {
+                            item.classList.toggle('hidden-pub', !expanded);
+                        }
+                    });
+                    btn.textContent = expanded 
+                        ? 'Show fewer ▲' 
+                        : `Show all ${items.length} publications ▼`;
+                });
+
+                category.appendChild(btn);
+            }
+        });
     });
 
     function filterPubs(category, btn) {
@@ -1328,6 +1388,7 @@ Molecular Characterization of <em>Dirofilaria</em> spp. in Dogs Across Kazakhsta
         wild.classList.toggle('active', category === 'all' || category === 'wildlife');
     }
     </script>
+
 
 
 
